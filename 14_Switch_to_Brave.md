@@ -44,3 +44,14 @@ If you want to verify:
 ```
 xdg-settings get default-web-browser
 ```
+
+To customize your brave browser go to:
+```
+brave://settings/appearance
+```
+UNDERRATED: You can cutomize your toolbar!
+I adjusted it so I can:
+- Open in split view
+- New private window
+- Disabled wallet and leo AI
+- Added "Reading list"s
