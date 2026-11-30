@@ -13,9 +13,9 @@ sudo apt install apache2 -y
 
 **2. Install PHP** (Nextcloud requires it)
 ```
-sudo apt install php php-cli php-mysql php-gd php-curl php-xml php-mbstring php-zip -y
-
+sudo apt install php libapache2-mod-php php-cli php-mysql php-gd php-curl php-xml php-mbstring php-zip php-intl php-bcmath php-gmp php-imagick unzip -y
 ```
+(`php-intl`, `php-bcmath`, `php-gmp` and `php-imagick` stop Nextcloud from showing warnings later. `unzip` is needed for step 4.)
 
 **3. Install MariaDB** (database for Nextcloud)
 ```
@@ -24,8 +24,8 @@ sudo mysql_secure_installation
 ```
 **When prompted:**
 
-- **Enter current password for root:** (Press Enter — it’s empty by default)
-- **Switch to unix_socket authentication [Y/n]:** `n`
+- **Enter current password for root:** (Press Enter, it’s empty by default)
+- **Switch to unix_socket authentication [Y/n]:** `n` (newer versions may say `Y` is fine; either works, since we log in with `sudo mysql` below)
 - **Set a root password:** (choose one)
 - **Remove anonymous users:** `Y`
 - **Disallow root login remotely:** `Y`
@@ -84,7 +84,7 @@ http://<<Your_ip>>/nextcloud
 
 **9. Make a database in the terminal.**
 
-Don't be fooled by the GUI. When you do a **manual install zia the web GUI**, the installer does **not create the database itself.**.
+Don't be fooled by the GUI. When you do a **manual install via the web GUI**, the installer does **not create the database itself.**
 - It only **connects to an existing database** and creates the necessary tables inside it.
 - That's why you need to create the database first, along with a **database user** and password
 
@@ -92,7 +92,7 @@ Don't be fooled by the GUI. When you do a **manual install zia the web GUI**, th
 
 **Login into MySQL/MariaDB**
 ```
-sudo sql
+sudo mysql
 ```
 - This logs you in as the root database user
 - You should see a prompt like: MariaDB [(none)]
@@ -103,7 +103,7 @@ CREATE DATABASE your_database_name;
 
 Then pick a username and password
 ```
-CREATE DATABASE 'your_username'@'localhost' INDENTIFIED BY 'your_password';
+CREATE USER 'your_username'@'localhost' IDENTIFIED BY 'your_password';
 ```
 
 Give the user permissions on the database
@@ -114,12 +114,17 @@ FLUSH PRIVILEGES;
 - `your_database_name.*` gives permission on all tables in the database
 - `FLUSH PRIVILEGES` applies the changes immediately
 
-***Test the connection***
+Then leave MariaDB:
 ```
 EXIT;
 ```
 
 **10. Input the information into the screen**
+
+Fill in the admin account you want, then under **Storage & database** pick **MySQL/MariaDB** and type the database user, password and database name you just made. Database host is `localhost`.
+
+Tip: you can change the **Data folder** here to a folder on your SSD (e.g. `/mnt/ssd/nextcloud-data`) so your files don't fill up the SD card. Make that folder first and run `sudo chown -R www-data:www-data /mnt/ssd/nextcloud-data`.
+
 <img src="./img/pi-nextcloud-2.jpg" alt="nextcloud opening screen" width="800"/>
 
 

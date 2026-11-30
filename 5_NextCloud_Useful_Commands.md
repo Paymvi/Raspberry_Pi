@@ -15,3 +15,16 @@ sudo nano config.php
 ```
 'datadirectory' => '/path/to/your/data',
 ```
+
+### Quicker way (one command)
+Nextcloud has a built-in command tool called `occ`. It has to run as the web server user (`www-data`):
+```
+sudo -u www-data php /var/www/nextcloud/occ config:system:get datadirectory
+```
+
+Other handy `occ` commands:
+```
+sudo -u www-data php /var/www/nextcloud/occ status          # version + is it installed
+sudo -u www-data php /var/www/nextcloud/occ files:scan --all # pick up files you copied in manually
+sudo -u www-data php /var/www/nextcloud/occ maintenance:mode --on   # (or --off)
+```

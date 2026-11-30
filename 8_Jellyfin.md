@@ -1,49 +1,50 @@
-
+# Jellyfin (your own Netflix)
 
 ## Part 1 - Prepare Your Raspberry Pi (5)
 You need
 - Raspberry Pi 5
-- SSD (recommended, not SD card)
+- SSD (recommended, not SD card). See [Connect SSD](2_Connect_SSD.md). Set up the **automatic mount** at the bottom of that page, otherwise Jellyfin can lose track of your media after a reboot (see [Recovering Jellyfin](18_Recovering_Jellyfin.md))
 - Ethernet (recommended)
-- Raspberry Pi OS (Lite or Desktop, doesn’t matter)
+- Raspberry Pi OS 64-bit (Lite or Desktop, doesn’t matter)
 
 Update system first:
 ```
 sudo apt update
-sudo apt upgrade -y
+sudo apt full-upgrade -y
 sudo reboot
 ```
 
 
-## Part 2 - Install Jellyfin (Native ARM APT Repository)
-Jellyfin ARM64 builds fully support hardware acceleration.
-1. Add Jellyfin repo key
+## Part 2 - Install Jellyfin (official ARM64 repository)
+1. Run Jellyfin's official install script  
+This adds the Jellyfin repo + key and installs Jellyfin in one go:
 ```
-Jellyfin ARM64 builds fully support hardware acceleration.
+curl -fsSL https://repo.jellyfin.org/install-debuntu.sh | sudo bash
 ```
-2. Install Jellyfin
+(If you'd rather read a script before running it: `curl -fsSL https://repo.jellyfin.org/install-debuntu.sh -o jellyfin.sh`, open it with `nano jellyfin.sh`, then `sudo bash jellyfin.sh`.)
+
+2. Make sure the server starts on boot
 ```
-sudo apt install jellyfin -y
+sudo systemctl enable --now jellyfin
 ```
-3. Start the server
+3. Check that it's running
 ```
-sudo systemctl enable jellyfin
-sudo systemctl start jellyfin
+systemctl status jellyfin
 ```
-4. Check that it's running
+Then open this in a browser:
 ```
 http://<PI-IP>:8096
 ```
+(Find `<PI-IP>` with `hostname -I`.) The first time, it walks you through making an admin account.
+
 <img src="./img/pi-jellyfin-1.jpg" alt="pi screen" width="400"/>  
 
 ## Part 3 - Make a media library for YouTube Videos
-If you haven't already:
-```
-sudo apt install yt-dlp
-```
+If you haven't already, install yt-dlp by following [the yt-dlp page](13_ytdlp.md) (the `apt` version is usually out of date and breaks with YouTube).  
 This is how you are going to get the videos from youtube into .mp4 or .webm
 
-Now...
+Now in Jellyfin go to **Dashboard → Libraries → Add Media Library**...
+
 1. Library type
 Choose "Home Videos & Photos"  
 Why not “Movies” or “TV Shows”?  
@@ -67,6 +68,7 @@ This tells Jellyfin where to scan for files
 
 <img src="./img/pi-jellyfin-2.jpg" alt="pi screen" width="400"/>  
 <br>
+
 4. Check & Uncheck  
 This is the optimized setup for minimal CPU load, correct thumbnails, and not breaking it  
 
@@ -84,27 +86,28 @@ This is the optimized setup for minimal CPU load, correct thumbnails, and not br
 ❌ Enable chapter image extraction  
 ❌ Extract chapter images during the library scan  
 
-5. Putting the file into the main folder `/mnt/ssd/YouTube`
+5. Putting the files into the main folder `/mnt/ssd/YouTube`
 What is tricky about this whole process is the permissions.  
-First check your username using:
-```
-whoami
-```
+Jellyfin runs as its own user called `jellyfin`, and it needs to be able to **read** the folder. You need to be able to **write** to it.
 
-Make sure you have ownership so you can write into the folder
+The easy way: you own the folder, and everyone (including Jellyfin) can read it:
 ```
-sudo chown -R "YOUR-USERNAME":*YOUR-USERNAME* /media/ssd/YouTube
+sudo chown -R $USER:$USER /mnt/ssd/YouTube
+sudo chmod -R a+rX /mnt/ssd/YouTube
 ```
-Once you are done, change the ownership to jellyfin
+(`$USER` gets filled in with your username automatically. It's the same thing `whoami` prints.)  
+`a+rX` = everyone can read files and open folders, but only you can change them. Now you can drop videos in without switching ownership back and forth.
+
+⚠️ If your SSD is auto-mounted under `/media/YOUR-USERNAME/...` instead of `/mnt/ssd`, Jellyfin also needs permission to get *into* that folder:
 ```
-sudo chown -R jellyfin:jellyfin /media/ssd/YouTube
+sudo setfacl -m u:jellyfin:rx /media/$USER
 ```
-(It might be a good idea to just give yourself write permission but I havne't gotten there yet)
 
 6. Library Scan (important!)
 ```
 Dashboard → Libraries → YouTube → Scan Library
 ```
+If things still look stuck:
 ```
 sudo systemctl restart jellyfin
 ```
@@ -120,6 +123,7 @@ Then Jellyfin URL becomes:
 ```
 http://<your-tailscale-ip>:8096
 ```
+(Find it with `tailscale ip -4`.)  
 This allows:
 - secure remote access
 - no port forwarding
@@ -131,7 +135,7 @@ Highly recommended.
 <img src="./img/pi-jellyfin-3.jpg" alt="pi screen" width="400"/>  
 
 So you log in to prove you are who you are.  
-Then you can connect your other devices.  
+Then you can connect your other devices (install the Tailscale app on your phone/laptop and log in with the same account).  
 
 What is going on here?
 You created a **private, encrypted network** that ONLY your devices can join.
@@ -139,28 +143,33 @@ This is called a **Tailnet**.
 It is like your own secret wifi. Your raspberry pi is now part of that private network.
 
 
+## Part 5 - Hardware Acceleration (leave it OFF on the Pi 5)
+I originally wanted to turn on hardware acceleration, but it turns out:
+- The Pi 5 has **no hardware video encoder** at all (the Pi 4 had one, the Pi 5 dropped it)
+- Jellyfin no longer supports the Pi's video hardware anyway
 
+So in **Dashboard → Playback → Transcoding**, keep **Hardware acceleration = None**.
 
+<img src="./img/pi-jellyfin-transcoding.png" alt="Jellyfin transcoding settings with hardware acceleration set to None" width="600"/>  
 
-## Part ? - Enable Hardware Acceleration (Pi 5 = fast)
-This helps the videos run smoother
-1. Install VAAPI Drivers
-```
-sudo apt install libva2 libva-drm2 libva-x11-2 vainfo mesa-va-drivers -y
-```
-2. Check hardware decode
-```
-vainfo
-```
-You should see something like:
-```
-h264_rpi5
-hevc_rpi5
-```
-3. Enable in Jellyfin (Important)
+The real trick is to **avoid transcoding completely**. If your videos are already in a format the device can play, Jellyfin just sends the file as-is ("Direct Play") and the Pi barely does any work. The safest format is **MP4 with H.264 video + AAC audio**.
 
-## Part ? -
-This is how you convert from asdflsdf to saldfjsldkf
+## Part 6 - Converting videos so they Direct Play
+This is how you convert from `.webm` (what YouTube often gives you) to `.mp4`:
 ```
-ffmpeg -i yourfile.webm -c:v copy -c:a aac yourfile.mp4
+sudo apt install ffmpeg -y
+ffmpeg -i yourfile.webm -c:v libx264 -crf 22 -preset veryfast -c:a aac yourfile.mp4
+```
+- `-c:v libx264` = re-encode the video to H.264 (plays on everything; takes a while on a Pi)
+- `-c:a aac` = convert the audio to AAC
+
+If the video is **already H.264** (check with `ffprobe yourfile.mkv`), you can skip re-encoding the video, which is almost instant:
+```
+ffmpeg -i yourfile.mkv -c:v copy -c:a aac yourfile.mp4
+```
+(`.webm` files are usually VP9 or AV1 video, which is why the first command re-encodes instead of copying.)
+
+Even easier: make yt-dlp download an MP4-friendly version in the first place:
+```
+yt-dlp -S "vcodec:h264,res:1080,acodec:aac" --merge-output-format mp4 "YOUR-LINK-HERE"
 ```

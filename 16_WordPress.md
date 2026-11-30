@@ -1,19 +1,19 @@
 # Building a private blog
 
-I wanted to make a news blog that only by friends can see.
+I wanted to make a news blog that only my friends can see.
 I wanted a full on blog, not just a shared google doc or youtube unlisted (btw unlisted is still public). 
-This blog needed ot be something that existed completely off the internet (and will not be archived by Internet archive)
+This blog needed to be something that existed completely off the internet (and will not be archived by Internet archive)
 
 If you haven't installed tailscale yet...  
 ### Install tailscale
 ```
-curl -fsSL https://tailscale.com/instlal.sh | sh
+curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
 ```
 Check to see if it is working with `tailscale status`
 
 Next...
-### Install Docket & Docker compose  
+### Install Docker & Docker Compose  
 
 Docker:  
 (This is so that everything is clean and easy to update)
@@ -21,18 +21,16 @@ Docker:
 curl -fsSL https://get.docker.com | sh
 sudo usermod -aG docker $USER
 ```
+**Log out and back in** (or reboot) so the group change takes effect.  
 Then check using `docker ps`
 (If it is not working use `sudo` (the magic word))
 
 Docker Compose:  
+The Docker install script above already installs the Compose plugin. Test:  
 ```
-sudo apt-get update
-sudo apt-get install -y docker-compose-plugin
+docker compose version
 ```
-Test:  
-```
-docker composes version
-```
+(If that says "not found", run `sudo apt-get install -y docker-compose-plugin`.)
 
 ### Spin up WordPress on your Pi
 Make a folder for your blog (use `mkdir` and `cd` into it)
@@ -42,10 +40,8 @@ Run:
 ```
 nano docker-compose.yml
 ```
-Paste this:  
+Paste this (and replace every `xxx` with a real password; the two `wpuser` passwords must match):  
 ```
-version: "3.9"
-
 services:
   db:
     image: mariadb:11
@@ -59,7 +55,7 @@ services:
       - db_data:/var/lib/mysql
 
   wordpress:
-    image: wordpress:php8.2-apache
+    image: wordpress:latest
     restart: unless-stopped
     depends_on:
       - db
@@ -77,6 +73,8 @@ volumes:
   db_data:
   wp_data:
 ```
+(The old `version: "3.9"` line at the top isn't needed anymore, and newer Docker just warns about it.)
+
 Then start the stack
 ```
 docker compose up -d
@@ -91,16 +89,26 @@ Access wordpress via tailscale:
 http://<tailscale-name-of-pi>:8080
 ```
 
-First you encounter a login page:  
+The very first time, WordPress asks you to pick a language and then shows its "five-minute install" page. Fill in your blog name and the admin username/password you want:  
+<img src="./img/pi-wordpress-install.png" alt="WordPress install welcome page" width="500"/>  
+*(This screenshot was taken from the same WordPress Docker setup running on my laptop. It looks the same on the Pi.)*
+
+Then you encounter a login page:  
 <img src="./img/pi-wordpress-login.png" alt="pi screen" width="500"/>  
 
 Then this is what it should look like:  
 <img src="./img/pi-wordpress-landing.png" alt="pi screen" width="500"/>  
 
+To update WordPress later:
+```
+docker compose pull
+docker compose up -d
+```
+
 <br>
 
 ## Is everything free?
-Yes — **everything you’re doing in this setup is 100% free**.
+Yes, **everything you’re doing in this setup is 100% free**.
 There is **no subscription, no hosting cost, no domain cost, no licensing cost**.
 
 
@@ -111,23 +119,22 @@ You’re using your own installation → **$0**.
 
 MariaDB / MySQL is also free and open-source → **$0**.
 Docker + Docker Compose are also free, open-source software → **$0**.
-Tailscale’s **free tier** allows:
+Tailscale’s **free Personal plan** includes:
 
-* up to 20 devices
-* ACLs
+* plenty of devices for a personal setup
+* a few users (so friends can join, or use **Share** to share just the Pi with them)
 * private network access
-* identity-based access control
 * MagicDNS
 * All the features you need
 
-You do NOT need the paid version.
+You do NOT need the paid version. (Limits change sometimes, so check https://tailscale.com/pricing.)
 Everything you’re doing fits into the free plan comfortably.
 
 → **$0**
 
 ---
 
-#### **6. Videos (optional, self-hosted)**
+#### **Videos (optional, self-hosted)**
 
 If you’re hosting videos ON YOUR PI:
 
