@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 580" width="970" height="580" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+    <g id="lock">
+      <circle r="17" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>
+      <path d="M-5,-2 v-4 a5,5 0 0 1 10,0 v4" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+      <rect x="-8" y="-3" width="16" height="12" rx="2.5" fill="#16a34a"/>
+    </g>
+  </defs>
+
+  <!-- background -->
+  <rect width="970" height="580" fill="#ffffff"/>
+
+  <!-- ===================== PANEL 1: WITHOUT ===================== -->
+  <rect x="10" y="10" width="950" height="245" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <circle cx="40" cy="38" r="12" fill="#dc2626"/>
+  <path d="M35,33 L45,43 M45,33 L35,43" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <text x="62" y="45" font-size="20" font-weight="700" fill="#1e293b">Without the exit node</text>
+
+  <!-- arrows -->
+  <line x1="190" y1="105" x2="256" y2="105" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrowGray)"/>
+  <line x1="420" y1="105" x2="776" y2="105" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrowGray)"/>
+  <text x="600" y="93" font-size="14" fill="#64748b" text-anchor="middle">site names visible to the café</text>
+
+  <!-- nodes -->
+  <rect x="30" y="70" width="160" height="70" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="110" y="101" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">Laptop</text>
+  <text x="110" y="123" font-size="13" fill="#1e40af" text-anchor="middle">at the café</text>
+
+  <rect x="260" y="70" width="160" height="70" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="340" y="101" font-size="18" font-weight="700" fill="#78350f" text-anchor="middle">Café Wi-Fi</text>
+  <text x="340" y="123" font-size="13" fill="#92400e" text-anchor="middle">run by strangers</text>
+
+  <rect x="780" y="70" width="160" height="70" rx="12" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="860" y="101" font-size="18" font-weight="700" fill="#4c1d95" text-anchor="middle">Internet</text>
+  <text x="860" y="123" font-size="13" fill="#5b21b6" text-anchor="middle">websites</text>
+
+  <!-- café bubble -->
+  <line x1="340" y1="140" x2="340" y2="158" stroke="#fca5a5" stroke-width="2"/>
+  <rect x="200" y="158" width="400" height="66" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+  <text x="220" y="185" font-size="15" fill="#991b1b"><tspan font-weight="700">Café can see:</tspan> "you're on instagram.com"</text>
+  <text x="220" y="210" font-size="13" fill="#64748b">(HTTPS still hides what's on the page)</text>
+
+  <!-- ===================== PANEL 2: WITH ===================== -->
+  <rect x="10" y="270" width="950" height="245" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+  <circle cx="40" cy="298" r="12" fill="#16a34a"/>
+  <path d="M34,298 L39,303 L47,293" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="305" font-size="20" font-weight="700" fill="#1e293b">With the exit node</text>
+
+  <!-- tunnel arrows -->
+  <line x1="190" y1="365" x2="254" y2="365" stroke="#16a34a" stroke-width="6" marker-end="url(#arrowGreen)"/>
+  <line x1="420" y1="365" x2="514" y2="365" stroke="#16a34a" stroke-width="6" marker-end="url(#arrowGreen)"/>
+  <use href="#lock" x="224" y="365"/>
+  <use href="#lock" x="467" y="365"/>
+  <!-- normal arrow -->
+  <line x1="680" y1="365" x2="776" y2="365" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrowGray)"/>
+
+  <!-- nodes -->
+  <rect x="30" y="330" width="160" height="70" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+  <text x="110" y="361" font-size="18" font-weight="700" fill="#1e3a8a" text-anchor="middle">Laptop</text>
+  <text x="110" y="383" font-size="13" fill="#1e40af" text-anchor="middle">at the café</text>
+
+  <rect x="260" y="330" width="160" height="70" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="340" y="361" font-size="18" font-weight="700" fill="#78350f" text-anchor="middle">Café Wi-Fi</text>
+  <text x="340" y="383" font-size="13" fill="#92400e" text-anchor="middle">run by strangers</text>
+
+  <rect x="520" y="330" width="160" height="70" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text x="600" y="361" font-size="18" font-weight="700" fill="#831843" text-anchor="middle">Raspberry Pi</text>
+  <text x="600" y="383" font-size="13" fill="#9d174d" text-anchor="middle">at home</text>
+
+  <rect x="780" y="330" width="160" height="70" rx="12" fill="#ede9fe" stroke="#8b5cf6" stroke-width="2"/>
+  <text x="860" y="361" font-size="18" font-weight="700" fill="#4c1d95" text-anchor="middle">Internet</text>
+  <text x="860" y="383" font-size="13" fill="#5b21b6" text-anchor="middle">websites</text>
+
+  <!-- café bubble -->
+  <line x1="340" y1="400" x2="340" y2="418" stroke="#86efac" stroke-width="2"/>
+  <rect x="200" y="418" width="270" height="66" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+  <text x="220" y="445" font-size="15" font-weight="700" fill="#166534">Café can see:</text>
+  <text x="220" y="469" font-size="14" fill="#166534">scrambled data going to a house</text>
+
+  <!-- pi bubble -->
+  <line x1="600" y1="400" x2="600" y2="418" stroke="#f9a8d4" stroke-width="2"/>
+  <rect x="490" y="418" width="220" height="66" rx="10" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="2"/>
+  <text x="510" y="445" font-size="15" font-weight="700" fill="#831843">Pi unlocks the box</text>
+  <text x="510" y="469" font-size="14" fill="#9d174d">and sends it on</text>
+
+  <!-- ===================== LEGEND ===================== -->
+  <line x1="40" y1="550" x2="100" y2="550" stroke="#16a34a" stroke-width="6"/>
+  <use href="#lock" x="70" y="550" transform="translate(70,550) scale(0.7) translate(-70,-550)"/>
+  <text x="115" y="556" font-size="15" fill="#334155">Encrypted Tailscale tunnel (the "locked box")</text>
+  <line x1="520" y1="550" x2="580" y2="550" stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="595" y="556" font-size="15" fill="#334155">Normal internet traffic</text>
+</svg>

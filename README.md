@@ -33,4 +33,5 @@ Not sure how much RAM yours has? Run `free -h` and look at the "Mem: total" colu
 21. [ZapZap (WhatsApp)](21_ZapZap.md)
 22. [Raspberry Pi Imager](22_Raspberry_Pi_Imager.md)
 23. [Pi-hole (network ad blocker)](23_Pi-hole.md)
+24. [Tailscale Exit Node (free VPN)](24_Tailscale_Exit_Node.md)
 - [Misc notes](Misc.md)
