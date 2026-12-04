@@ -32,4 +32,5 @@ Not sure how much RAM yours has? Run `free -h` and look at the "Mem: total" colu
 20. [SSH Keys Explained](20_SSH_Keys.md)
 21. [ZapZap (WhatsApp)](21_ZapZap.md)
 22. [Raspberry Pi Imager](22_Raspberry_Pi_Imager.md)
+23. [Pi-hole (network ad blocker)](23_Pi-hole.md)
 - [Misc notes](Misc.md)
