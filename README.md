@@ -30,4 +30,5 @@ Not sure how much RAM yours has? Run `free -h` and look at the "Mem: total" colu
 18. [Recovering Jellyfin](18_Recovering_Jellyfin.md)
 19. [Edit the Taskbar](19_Edit_taskbar.md)
 20. [SSH Keys Explained](20_SSH_Keys.md)
+21. [ZapZap (WhatsApp)](21_ZapZap.md)
 - [Misc notes](Misc.md)
