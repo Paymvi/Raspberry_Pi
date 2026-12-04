@@ -14,7 +14,7 @@ Personally, I bought a 'micro HDMI male to regular HDMI female' adapter to conne
 
 I also used a USB hub to connect my old USB plugs to the pi (keyboard and mouse). The Pi 5 has 4 USB-A ports (2 blue USB 3.0 + 2 black USB 2.0) so you may not need a hub. Plug fast stuff like an SSD into the **blue** ones.
 
-**Tip:** If you flash the SD card with [Raspberry Pi Imager](https://www.raspberrypi.com/software/), click "Edit settings" before writing. You can set your username, password, Wi-Fi and turn on SSH ahead of time.
+**Tip:** If you flash the SD card with Raspberry Pi Imager, fill in the customisation steps before writing. You can set your username, password, Wi-Fi and turn on SSH ahead of time. See [Raspberry Pi Imager](22_Raspberry_Pi_Imager.md).
 
 
 ### Setup settings
